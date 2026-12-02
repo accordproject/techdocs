@@ -278,18 +278,18 @@ curl https://my-apap.up.railway.app/capabilities
 
 The reference implementation exposes a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) endpoint, allowing AI assistants to interact with templates and agreements directly.
 
-The MCP endpoint is at `/sse` on the running server. Supported operations include browsing templates and agreements as resources, converting agreements to markdown, and triggering agreement logic via natural language.
+The MCP endpoint is at `/mcp` and uses **Streamable HTTP**. Configure a remote
+MCP client with your deployed RI's HTTPS URL followed by `/mcp`. You can browse
+templates and agreements, convert agreements to Markdown, or trigger agreement logic.
 
-To connect the RI to Claude:
-1. Start the RI and make it reachable from the internet (e.g. via `ngrok`).
-2. In Claude settings, add a new custom integration with the URL set to `https://<your-server>/sse`.
-3. From a new chat, use the **+** button to add templates or agreements as context, then ask questions or give instructions (e.g. _"convert agreement 4 to markdown"_, _"trigger agreement 8 with goods value 100"_).
+To test locally, start the RI and run MCP Inspector:
 
-To test locally using MCP Inspector:
 ```bash
 npx @modelcontextprotocol/inspector
-# Open http://127.0.0.1:6274, select SSE, set URL to http://localhost:9000/sse
 ```
+
+Open the Inspector URL printed in the terminal, select **Streamable HTTP**,
+enter `http://localhost:9000/mcp`, and click **Connect**.
 
 ---
 
