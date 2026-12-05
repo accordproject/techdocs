@@ -628,7 +628,7 @@ blockquote {
   }
 }
 /*==========================================================================
-   Navbar sidebar layout — fixes overlap observed at 340px.
+   Navbar sidebar layout — fixes overlap at widths up to 355px.
    ========================================================================== */
 
 @media screen and (max-width: 355px) {
@@ -650,7 +650,7 @@ blockquote {
   /* =========================================================
    Position the theme toggle and close button
    ========================================================= */
-  .navbar-sidebar__brand button[aria-label^="Switch between dark and light mode"]{
+  .navbar-sidebar__brand > div[class*= "toggle"]{
     grid-column: 2;
     grid-row: 2;
     align-self: start;
