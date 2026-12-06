@@ -661,7 +661,7 @@ blockquote {
     grid-column: 2;
     grid-row: 2;
     align-self: start;
-    justify-self: start;
+    justify-self: end;
     margin: 25px 0 0 0;
   }
 }
