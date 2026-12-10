@@ -15,7 +15,7 @@ title: Resources
 Accord Project also maintains libraries containing open source, community-contributed content to help you when authoring your own templates:
 
 - [Model Repository](https://models.accordproject.org/) : a repository of open source Concerto data models for use in templates
-- [Template Library](https://templates.accordproject.org/) : a library of open source Clause and Contract templates for various legal domains (supply-chain, loans, intellectual property, etc.) _(legacy; for current templates see [Template Playground](https://playground.accordproject.org))_
+- [Template Library](https://templates.accordproject.org/) : a library of open source Clause and Contract templates for various legal domains (supply-chain, loans, intellectual property, etc.). You can open any template and launch it directly in the [Template Playground](https://playground.accordproject.org).
 
 ## Ecosystem & Tools
 
@@ -24,7 +24,7 @@ Accord Project is also developing tools to help with authoring, testing and runn
 ### Editors
 
 - [Template Playground](https://playground.accordproject.org): a Web-based editor for Accord Project templates
-- [VSCode Extension](https://marketplace.visualstudio.com/items?itemName=accordproject.cicero-vscode-extension): an Accord Project extension to the popular [Visual Studio Code](https://visualstudio.microsoft.com/) Editor
+- [VSCode Extension](https://marketplace.visualstudio.com/items?itemName=accordproject.concerto-vscode-extension): an Accord Project extension to the popular [Visual Studio Code](https://visualstudio.microsoft.com/) Editor
 
 ### User Interface Components
 
