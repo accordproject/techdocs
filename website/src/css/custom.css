@@ -16,7 +16,10 @@
 }
 
 /* ===== DARK MODE ===== */
-[data-theme='dark'] {
+/* Must match Infima's selector specificity (html[data-theme='dark']),
+   otherwise Infima's own dark defaults win and the page falls back to
+   its grey palette instead of the branded navy one. */
+html[data-theme='dark'] {
   --ifm-color-primary: #1cdada;
   --ifm-color-primary-dark: #19C6C6;
   --ifm-color-primary-darker: #16b2b2;
@@ -42,11 +45,6 @@
 }
 
 /* Force dark‑mode overrides for hardcoded colours in static/css/main.css */
-[data-theme='dark'] body {
-  color: #e3e8f0;
-  background-color: #1b2540;
-}
-
 [data-theme='dark'] a {
   color: #1cdada;
 }
@@ -75,10 +73,6 @@
 [data-theme='dark'] table th,
 [data-theme='dark'] table td {
   border-color: rgba(255,255,255,0.1);
-}
-
-[data-theme='dark'] blockquote {
-  color: #a0aec0;
 }
 
 [data-theme='dark'] code {
@@ -393,11 +387,11 @@
 
 /* Homepage diagonal background gradients in dark mode */
 [data-theme='dark'] #digitize-legal-contracts::before {
-  background: linear-gradient(135deg, #1b2540, #1b2540 40%, #0000 0, #0000) !important;
+  background: linear-gradient(135deg, #1b2540, #1b2540 40%, #0000 0, #0000);
 }
 
 [data-theme='dark'] #showcase::after {
-  background: linear-gradient(-45deg, #1b2540, #1b2540 55%, #0000 0, #0000) !important;
+  background: linear-gradient(-45deg, #1b2540, #1b2540 55%, #0000 0, #0000);
 }
 
 /* Ensure homepage text and heading colors suit dark mode */
@@ -412,6 +406,6 @@
 [data-theme='dark'] #try h2 .strong,
 [data-theme='dark'] #agent-workflows h2,
 [data-theme='dark'] #agent-workflows h2 .strong {
-  color: #ffffff !important;
+  color: #ffffff;
 }
 

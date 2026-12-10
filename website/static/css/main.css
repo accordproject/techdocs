@@ -7,11 +7,9 @@
 
 /* Reset */
 html, body {
-  height: 100%;
   width:100%;
   margin: 0;
   padding: 0;
-  overflow-y:auto;
   overflow-x:hidden;
   overscroll-behavior: contain;
 }
@@ -108,7 +106,7 @@ video {
 
 /* Base scaffolding taken from Markswatch theme */
 body {
-  color: #24292e;
+  color: var(--ifm-font-color-base);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
     sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   font-size: 16px;
@@ -291,7 +289,7 @@ table td {
 }
 
 blockquote {
-  color: #6a737d;
+  color: var(--ifm-blockquote-color);
   font-size: 16px;
   margin: 0;
   margin-bottom: 16px;
@@ -379,7 +377,7 @@ hr:after {
 
 /* Base */
 body {
-  background-color: #fff;
+  background-color: var(--ifm-background-color);
   min-height: 100vh;
   text-rendering: optimizeLegibility;
 }
@@ -472,8 +470,8 @@ h4:hover .hash-link {
 
 /* Blockquotes */
 blockquote {
-  background-color: rgba(255, 229, 100, 0.3);
-  border-left: 8px solid #ffe564;
+  background-color: var(--ifm-color-emphasis-100);
+  border-left: 8px solid var(--ifm-blockquote-border-color);
   padding: 15px 30px 15px 15px;
 }
 
