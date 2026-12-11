@@ -6,8 +6,8 @@ title: Cicero API
 ## Modules
 
 <dl>
-<dt><a href="#module_cicero-engine">cicero-engine</a></dt>
-<dd><p>Clause Engine</p>
+<dt><a href="#module_template-engine">@accordproject/template-engine</a></dt>
+<dd><p>Template Engine - drafts TemplateMark documents and executes TypeScript template logic.</p>
 </dd>
 <dt><a href="#module_cicero-core">cicero-core</a></dt>
 <dd><p>Cicero Core - defines the core data types for Cicero.</p>
@@ -61,97 +61,153 @@ loader that accepts a URL.</p>
 </dd>
 </dl>
 
-<a id="module_cicero-engine"></a>
+<a id="module_template-engine"></a>
 
-## cicero-engine
-Clause Engine
+## @accordproject/template-engine
+Template Engine - drafts TemplateMark documents and executes TypeScript template logic.
 
+* [template-engine](#module_template-engine)
+    * [.TemplateArchiveProcessor](#module_template-engine.TemplateArchiveProcessor)
+        * [new TemplateArchiveProcessor(template, [llmConfig], [sdkLoaders])](#new_module_template-engine.TemplateArchiveProcessor_new)
+        * [.draft(data, format, options, [currentTime])](#module_template-engine.TemplateArchiveProcessor+draft) ⇒ <code>Promise</code>
+        * [.compileLogic([enableCompiledLogicCache])](#module_template-engine.TemplateArchiveProcessor+compileLogic) ⇒ <code>Promise</code>
+        * [.trigger(data, request, [priorState], [currentTime], [utcOffset], [enableCompiledLogicCache])](#module_template-engine.TemplateArchiveProcessor+trigger) ⇒ <code>Promise.&lt;TriggerResponse&gt;</code>
+        * [.init(data, [currentTime], [utcOffset], [enableCompiledLogicCache])](#module_template-engine.TemplateArchiveProcessor+init) ⇒ <code>Promise.&lt;InitResponse&gt;</code>
+    * [.TemplateMarkInterpreter](#module_template-engine.TemplateMarkInterpreter)
+        * [new TemplateMarkInterpreter(modelManager, clauseLibrary, [templateConceptFqn], [userLogic])](#new_module_template-engine.TemplateMarkInterpreter_new)
+        * [.checkTypes(templateMark)](#module_template-engine.TemplateMarkInterpreter+checkTypes) ⇒ <code>object</code>
+        * [.compileTypeScriptToJavaScript(templateMark)](#module_template-engine.TemplateMarkInterpreter+compileTypeScriptToJavaScript) ⇒ <code>Promise.&lt;object&gt;</code>
+        * [.getCompiler(templateConcept)](#module_template-engine.TemplateMarkInterpreter+getCompiler) ⇒ <code>Promise.&lt;TemplateMarkToJavaScriptCompiler&gt;</code>
+        * [.validateCiceroMark(ciceroMark)](#module_template-engine.TemplateMarkInterpreter+validateCiceroMark) ⇒ <code>object</code>
+        * [.generate(templateMark, data, [options])](#module_template-engine.TemplateMarkInterpreter+generate) ⇒ <code>Promise</code>
 
-* [cicero-engine](#module_cicero-engine)
-    * [.Engine](#module_cicero-engine.Engine)
-        * [new Engine()](#new_module_cicero-engine.Engine_new)
-        * [.trigger(clause, request, state, [currentTime], [utcOffset])](#module_cicero-engine.Engine+trigger) ⇒ <code>Promise</code>
-        * [.invoke(clause, clauseName, params, state, [currentTime], [utcOffset])](#module_cicero-engine.Engine+invoke) ⇒ <code>Promise</code>
-        * [.init(clause, [currentTime], [utcOffset], params)](#module_cicero-engine.Engine+init) ⇒ <code>Promise</code>
-        * [.getErgoEngine()](#module_cicero-engine.Engine+getErgoEngine) ⇒ <code>ErgoEngine</code>
+<a id="module_template-engine.TemplateArchiveProcessor"></a>
 
-<a id="module_cicero-engine.Engine"></a>
+### template-engine.TemplateArchiveProcessor
+A template archive processor: can draft content using the TemplateMark for the archive and trigger the logic of the archive.
 
-### cicero-engine.Engine
-<p>
-Engine class. Stateless execution of clauses against a request object, returning a response to the caller.
-</p>
+**Kind**: static class of [<code>template-engine</code>](#module_template-engine)
+**Access**: public
 
-**Kind**: static class of [<code>cicero-engine</code>](#module_cicero-engine)  
-**Access**: public  
+<a id="new_module_template-engine.TemplateArchiveProcessor_new"></a>
 
-* [.Engine](#module_cicero-engine.Engine)
-    * [new Engine()](#new_module_cicero-engine.Engine_new)
-    * [.trigger(clause, request, state, [currentTime], [utcOffset])](#module_cicero-engine.Engine+trigger) ⇒ <code>Promise</code>
-    * [.invoke(clause, clauseName, params, state, [currentTime], [utcOffset])](#module_cicero-engine.Engine+invoke) ⇒ <code>Promise</code>
-    * [.init(clause, [currentTime], [utcOffset], params)](#module_cicero-engine.Engine+init) ⇒ <code>Promise</code>
-    * [.getErgoEngine()](#module_cicero-engine.Engine+getErgoEngine) ⇒ <code>ErgoEngine</code>
-
-<a id="new_module_cicero-engine.Engine_new"></a>
-
-#### new Engine()
-Create the Engine.
-
-<a id="module_cicero-engine.Engine+trigger"></a>
-
-#### engine.trigger(clause, request, state, [currentTime], [utcOffset]) ⇒ <code>Promise</code>
-Send a request to a clause for execution
-
-**Kind**: instance method of [<code>Engine</code>](#module_cicero-engine.Engine)  
-**Returns**: <code>Promise</code> - a promise that resolves to a result for the clause  
+#### new TemplateArchiveProcessor(template, [llmConfig], [sdkLoaders])
+Creates a template archive processor.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| clause | [<code>Clause</code>](#Clause) | the clause |
-| request | <code>object</code> | the request, a JS object that can be deserialized using the Composer serializer. |
-| state | <code>object</code> | the contract state, a JS object that can be deserialized using the Composer serializer. |
-| [currentTime] | <code>string</code> | the definition of 'now', defaults to current time |
-| [utcOffset] | <code>number</code> | UTC Offset for this execution, defaults to local offset |
+| template | [<code>Template</code>](#Template) | the template to be used by the processor |
+| [llmConfig] | <code>LLMExecutorConfig</code> | optional LLM fallback configuration |
+| [sdkLoaders] | <code>SdkLoaders</code> | optional LLM SDK loaders, for bundled environments |
 
-<a id="module_cicero-engine.Engine+invoke"></a>
+<a id="module_template-engine.TemplateArchiveProcessor+draft"></a>
 
-#### engine.invoke(clause, clauseName, params, state, [currentTime], [utcOffset]) ⇒ <code>Promise</code>
-Invoke a specific clause for execution
+#### processor.draft(data, format, options, [currentTime]) ⇒ <code>Promise</code>
+Drafts a template by merging it with data.
 
-**Kind**: instance method of [<code>Engine</code>](#module_cicero-engine.Engine)  
-**Returns**: <code>Promise</code> - a promise that resolves to a result for the clause  
+**Kind**: instance method of [<code>TemplateArchiveProcessor</code>](#module_template-engine.TemplateArchiveProcessor)
+**Returns**: <code>Promise</code> - the drafted content
 
 | Param | Type | Description |
 | --- | --- | --- |
-| clause | [<code>Clause</code>](#Clause) | the clause |
-| clauseName | <code>string</code> | the clause name |
-| params | <code>object</code> | the clause parameters, a JS object whose fields that can be deserialized using the Composer serializer. |
-| state | <code>object</code> | the contract state, a JS object that can be deserialized using the Composer serializer. |
-| [currentTime] | <code>string</code> | the definition of 'now', defaults to current time |
-| [utcOffset] | <code>number</code> | UTC Offset for this execution, defaults to local offset |
+| data | <code>any</code> | the data to merge with the template |
+| format | <code>string</code> | the output format (e.g. `'markdown'`, `'html'`) |
+| options | <code>any</code> | merge options |
+| [currentTime] | <code>string</code> | the current value for `'now'` |
 
-<a id="module_cicero-engine.Engine+init"></a>
+<a id="module_template-engine.TemplateArchiveProcessor+compileLogic"></a>
 
-#### engine.init(clause, [currentTime], [utcOffset], params) ⇒ <code>Promise</code>
-Initialize a clause
+#### processor.compileLogic([enableCompiledLogicCache]) ⇒ <code>Promise</code>
+Compiles the template's TypeScript logic.
 
-**Kind**: instance method of [<code>Engine</code>](#module_cicero-engine.Engine)  
-**Returns**: <code>Promise</code> - a promise that resolves to a result for the clause initialization  
+**Kind**: instance method of [<code>TemplateArchiveProcessor</code>](#module_template-engine.TemplateArchiveProcessor)
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [enableCompiledLogicCache] | <code>boolean</code> | <code>false</code> | whether to cache the compiled logic |
+
+<a id="module_template-engine.TemplateArchiveProcessor+trigger"></a>
+
+#### processor.trigger(data, request, [priorState], [currentTime], [utcOffset], [enableCompiledLogicCache]) ⇒ <code>Promise.&lt;TriggerResponse&gt;</code>
+Triggers the logic of a template against a request and optional prior state. Returns `{ result, state, events }`.
+
+**Kind**: instance method of [<code>TemplateArchiveProcessor</code>](#module_template-engine.TemplateArchiveProcessor)
+**Returns**: <code>Promise.&lt;TriggerResponse&gt;</code> - a promise that resolves to `{ result, state, events }`
 
 | Param | Type | Description |
 | --- | --- | --- |
-| clause | [<code>Clause</code>](#Clause) | the clause |
-| [currentTime] | <code>string</code> | the definition of 'now', defaults to current time |
-| [utcOffset] | <code>number</code> | UTC Offset for this execution, defaults to local offset |
-| params | <code>object</code> | the clause parameters, a JS object whose fields that can be deserialized using the Composer serializer. |
+| data | <code>any</code> | the template data |
+| request | <code>any</code> | the request object |
+| [priorState] | <code>any</code> | the prior contract state (required for stateful templates) |
+| [currentTime] | <code>string</code> | the current time, defaults to now |
+| [utcOffset] | <code>number</code> | the UTC offset, defaults to zero |
+| [enableCompiledLogicCache] | <code>boolean</code> | whether to use the compiled logic cache |
 
-<a id="module_cicero-engine.Engine+getErgoEngine"></a>
+<a id="module_template-engine.TemplateArchiveProcessor+init"></a>
 
-#### engine.getErgoEngine() ⇒ <code>ErgoEngine</code>
-Provides access to the underlying Ergo engine.
+#### processor.init(data, [currentTime], [utcOffset], [enableCompiledLogicCache]) ⇒ <code>Promise.&lt;InitResponse&gt;</code>
+Initializes the logic of a template and returns `{ state }`.
 
-**Kind**: instance method of [<code>Engine</code>](#module_cicero-engine.Engine)  
-**Returns**: <code>ErgoEngine</code> - the Ergo Engine for this Engine  
+**Kind**: instance method of [<code>TemplateArchiveProcessor</code>](#module_template-engine.TemplateArchiveProcessor)
+**Returns**: <code>Promise.&lt;InitResponse&gt;</code> - a promise that resolves to `{ state }`
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>any</code> | the data for the template |
+| [currentTime] | <code>string</code> | the current time, defaults to now |
+| [utcOffset] | <code>number</code> | the UTC offset, defaults to zero |
+| [enableCompiledLogicCache] | <code>boolean</code> | whether to use the compiled logic cache |
+
+<a id="module_template-engine.TemplateMarkInterpreter"></a>
+
+### template-engine.TemplateMarkInterpreter
+Evaluates TemplateMark JSON documents against data, compiling and executing embedded TypeScript expressions to produce AgreementMark JSON.
+
+**Kind**: static class of [<code>@accordproject/template-engine</code>](#module_template-engine)
+**Access**: public
+
+<a id="new_module_template-engine.TemplateMarkInterpreter_new"></a>
+
+#### new TemplateMarkInterpreter(modelManager, clauseLibrary, [templateConceptFqn], [userLogic])
+Creates a TemplateMark interpreter.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| modelManager | <code>ModelManager</code> | the Concerto `ModelManager` |
+| clauseLibrary | <code>object</code> | the clause library map |
+| [templateConceptFqn] | <code>string</code> | optional fully-qualified name of the template concept |
+| [userLogic] | <code>CompiledUserLogic</code> | optional compiled user logic from `logic/logic.ts` |
+
+<a id="module_template-engine.TemplateMarkInterpreter+checkTypes"></a>
+
+#### interpreter.checkTypes(templateMark) ⇒ <code>object</code>
+Validates a TemplateMark JSON document against the Concerto models.
+
+<a id="module_template-engine.TemplateMarkInterpreter+compileTypeScriptToJavaScript"></a>
+
+#### interpreter.compileTypeScriptToJavaScript(templateMark) ⇒ <code>Promise.&lt;object&gt;</code>
+Compiles embedded TypeScript expressions inside a TemplateMark JSON document to JavaScript.
+
+<a id="module_template-engine.TemplateMarkInterpreter+getCompiler"></a>
+
+#### interpreter.getCompiler(templateConcept) ⇒ <code>Promise.&lt;TemplateMarkToJavaScriptCompiler&gt;</code>
+Returns a compiler instance for the given template concept.
+
+<a id="module_template-engine.TemplateMarkInterpreter+validateCiceroMark"></a>
+
+#### interpreter.validateCiceroMark(ciceroMark) ⇒ <code>object</code>
+Validates a generated CiceroMark/AgreementMark JSON document against the Concerto models.
+
+<a id="module_template-engine.TemplateMarkInterpreter+generate"></a>
+
+#### interpreter.generate(templateMark, data, [options]) ⇒ <code>Promise</code>
+Generates an AgreementMark JSON document by evaluating a TemplateMark JSON document against template data.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| templateMark | <code>object</code> | the TemplateMark JSON document |
+| data | <code>TemplateData</code> | the template data |
+| [options] | <code>GenerationOptions</code> | optional generation options (such as `{ now }`) |
 <a id="module_cicero-core"></a>
 
 ## cicero-core
