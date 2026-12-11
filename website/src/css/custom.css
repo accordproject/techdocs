@@ -1,3 +1,4 @@
+
 :root {
   --ifm-color-primary: #19C6C6;
   --ifm-color-primary-dark: #16b2b2;
@@ -195,8 +196,8 @@
   color: #1b2540 !important;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 340px) {
+/* ===== RESPONSIVE HOMEPAGE ===== */
+@media (max-width: 768px) {
   .blockElement.imageAlignRight,
   .blockElement.imageAlignLeft {
     flex-direction: column;
@@ -211,7 +212,7 @@
   }
 }
 
-/* Fix mobile navigation header overlap */
+/* ===== FIX MOBILE NAVIGATION HEADER OVERLAP ===== */
 .navbar-sidebar__brand {
   display: flex;
   align-items: center;
@@ -242,6 +243,7 @@
   margin-left: auto;
 }
 
+/* ===== EXTRA SMALL SCREEN SIDEBAR ===== */
 @media (max-width: 340px) {
   .navbar-sidebar__brand {
     gap: 4px;
@@ -256,4 +258,3 @@
     font-size: 0.9rem;
   }
 }
-
