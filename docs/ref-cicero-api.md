@@ -161,7 +161,7 @@ Initializes the logic of a template and returns `{ state }`.
 <a id="module_template-engine.TemplateMarkInterpreter"></a>
 
 ### template-engine.TemplateMarkInterpreter
-Evaluates TemplateMark JSON documents against data, compiling and executing embedded TypeScript expressions to produce AgreementMark JSON.
+Evaluates TemplateMark JSON documents against data, compiling and executing embedded TypeScript expressions to produce a CiceroMark/AgreementMark object.
 
 **Kind**: static class of [<code>@accordproject/template-engine</code>](#module_template-engine)
 **Access**: public
@@ -196,12 +196,12 @@ Returns a compiler instance for the given template concept.
 <a id="module_template-engine.TemplateMarkInterpreter+validateCiceroMark"></a>
 
 #### interpreter.validateCiceroMark(ciceroMark) ⇒ <code>object</code>
-Validates a generated CiceroMark/AgreementMark JSON document against the Concerto models.
+Validates a generated CiceroMark/AgreementMark JSON document against the Concerto models and returns a CiceroMark/AgreementMark object (call `toJSON()` for JSON).
 
 <a id="module_template-engine.TemplateMarkInterpreter+generate"></a>
 
 #### interpreter.generate(templateMark, data, [options]) ⇒ <code>Promise</code>
-Generates an AgreementMark JSON document by evaluating a TemplateMark JSON document against template data.
+Generates a CiceroMark/AgreementMark object (call `toJSON()` for JSON) by evaluating a TemplateMark JSON document against template data.
 
 | Param | Type | Description |
 | --- | --- | --- |
