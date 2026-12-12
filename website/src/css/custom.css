@@ -1,3 +1,4 @@
+
 :root {
   --ifm-color-primary: #19C6C6;
   --ifm-color-primary-dark: #16b2b2;
@@ -123,7 +124,7 @@
   max-width: 480px;
   width: 100%;
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .blockContent h2 {
@@ -195,7 +196,7 @@
   color: #1b2540 !important;
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE HOMEPAGE ===== */
 @media (max-width: 768px) {
   .blockElement.imageAlignRight,
   .blockElement.imageAlignLeft {
@@ -208,5 +209,52 @@
 
   .homeContainer .projectTitle {
     font-size: 2rem;
+  }
+}
+
+/* ===== FIX MOBILE NAVIGATION HEADER OVERLAP ===== */
+.navbar-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.navbar-sidebar__brand .navbar__brand {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+}
+
+.navbar-sidebar__brand .navbar__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.navbar-sidebar__brand .navbar__logo {
+  flex-shrink: 0;
+}
+
+.navbar-sidebar__close {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ===== EXTRA SMALL SCREEN SIDEBAR ===== */
+@media (max-width: 340px) {
+  .navbar-sidebar__brand {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .navbar-sidebar__brand .navbar__brand {
+    gap: 4px;
+  }
+
+  .navbar-sidebar__brand .navbar__title {
+    font-size: 0.9rem;
   }
 }
