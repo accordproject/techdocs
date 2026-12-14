@@ -627,6 +627,44 @@ blockquote {
     max-width: 1400px;
   }
 }
+/*==========================================================================
+   Navbar sidebar layout — fixes overlap at widths up to 355px.
+   ========================================================================== */
+
+@media screen and (max-width: 355px) {
+  /* =========================================================
+   Navbar Sidebar Header(using Grid :- 2/3 &1/3 fr
+   ========================================================= */
+  .navbar-sidebar__brand {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    width: 100%;
+  }
+
+  .navbar__brand {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 10px;
+  }
+  /* =========================================================
+   Position the theme toggle and close button
+   ========================================================= */
+  .navbar-sidebar__brand > div[class*= "toggle"]{
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    justify-self: start;
+    margin: 13px 0 0 0;
+  }
+  .navbar-sidebar__close {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    justify-self: end;
+    margin: 25px 0 0 0;
+  }
+}
 /* End of Home Container */
 
 /* Main Container */
