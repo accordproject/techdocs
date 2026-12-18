@@ -1,150 +1,81 @@
-# Agent Instructions
+# Agent Guidelines for techdocs
 
-This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
+Guidelines for AI coding agents, the people using them, and reviewers, human or agent,
+working on the Accord Project technical documentation. Read [README.md](README.md),
+[CONTRIBUTING.md](CONTRIBUTING.md) and [DEVELOPERS.md](DEVELOPERS.md) as well.
 
-## Quick Reference
+This is the one file of instructions for agents in this repo. Add new guidance here,
+not to a `CLAUDE.md` or `.github/copilot-instructions.md`.
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work atomically
-bd close <id>         # Complete work
-bd dolt push          # Push beads data to remote
-```
+## What this repo is
 
-## Non-Interactive Shell Commands
+The source of the docs site. The site is built with Docusaurus 3.
 
-**ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
+| Path | What it holds |
+| --- | --- |
+| `docs/` | The documentation pages, in Markdown |
+| `website/` | The Docusaurus site: `docusaurus.config.js`, `sidebars.js`, `src/` (pages, CSS, theme overrides), `blog/` |
+| `assets/`, `docs/assets/` | Images used by the pages |
+| `AI_USAGE_POLICY.md`, `CHARTER.md` | Project policy documents |
 
-Shell commands like `cp`, `mv`, and `rm` may be aliased to include `-i` (interactive) mode on some systems, causing the agent to hang indefinitely waiting for y/n input.
+The site at accordproject.org is a different site, built from another repository. A bug
+in its header, footer or menus can't be fixed here.
 
-**Use these forms instead:**
-```bash
-# Force overwrite without prompting
-cp -f source dest           # NOT: cp source dest
-mv -f source dest           # NOT: mv source dest
-rm -f file                  # NOT: rm file
+## Before you open a pull request
 
-# For recursive operations
-rm -rf directory            # NOT: rm -r directory
-cp -rf source dest          # NOT: cp -r source dest
-```
+1. **Build the site:** `cd website && npm ci && npm run build`. Broken links only warn
+   (`onBrokenLinks: 'warn'`), so read the build output for broken-link warnings your
+   change adds, and fix them.
+2. **Run `npm run lint`** in `website/` if you change `package.json` or
+   `package-lock.json`.
+3. **Check your change appears on the site.** Run `npm start` and open the page you
+   changed. For a layout or styling change, attach before and after screenshots at a
+   phone width and a desktop width.
+4. **Link the issue** the PR closes. Search open and merged PRs first. If one already
+   covers the same fix, say how yours differs, or help there instead.
 
-**Other commands that may prompt:**
-- `scp` - use `-o BatchMode=yes` for non-interactive
-- `ssh` - use `-o BatchMode=yes` to fail instead of prompting
-- `apt-get` - use `-y` flag
-- `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
+## Content
 
-<!-- BEGIN BEADS INTEGRATION -->
-## Issue Tracking with bd (beads)
+- **Ergo and Cicero are deprecated.** For a broken link or an error on an Ergo or
+  Cicero page, propose removing the page, or pointing it at its replacement
+  (TypeScript template logic, template-engine), rather than fixing it. Removing a
+  page means removing its sidebar entry and every link to it.
+- **Concerto reference material** should match the current Concerto release. When you
+  change it, say which version you checked it against.
+- **Keep each PR to one change.** Don't include unrelated formatting, or
+  `package-lock.json` changes your change doesn't need.
 
-**IMPORTANT**: This project uses **bd (beads)** for ALL issue tracking. Do NOT use markdown TODOs, task lists, or other tracking methods.
+## Theme and layout
 
-### Why bd?
+- **Don't swizzle theme components** (`docusaurus swizzle`) to fix a styling problem.
+  Use CSS in `website/src/css/` first. A swizzled component has to be kept in step with
+  every Docusaurus upgrade. If you think one is needed, say why in the PR and wait for
+  a maintainer.
+- **Fix what the site actually renders.** Before you fix a component, check that the
+  site uses it. For example, the navbar has no dropdown items, so the dropdown
+  components are never rendered.
 
-- Dependency-aware: Track blockers and relationships between issues
-- Version-controlled: Built on Dolt with cell-level merge
-- Agent-optimized: JSON output, ready work detection, discovered-from links
-- Prevents duplicate tracking systems and confusion
+## Commits and pull requests
 
-### Quick Start
+- Commit messages and PR titles use the
+  [Accord Project format](DEVELOPERS.md#commits):
+  `type(scope): description`. Types: `feat`, `fix`, `docs`, `style`, `refactor`,
+  `perf`, `test`, `chore`.
+- Every commit needs a DCO sign-off (`git commit --signoff`) whose name and email
+  match the commit author.
+- Follow the [AI usage policy](AI_USAGE_POLICY.md): say in the PR if an AI tool
+  helped, and check the output yourself.
 
-**Check for ready work:**
+## Reviewing
 
-```bash
-bd ready --json
-```
+For reviewers, human or agent:
 
-**Create new issues:**
-
-```bash
-bd create "Issue title" --description="Detailed context" -t bug|feature|task -p 0-4 --json
-bd create "Issue title" --description="What this issue is about" -p 1 --deps discovered-from:bd-123 --json
-```
-
-**Claim and update:**
-
-```bash
-bd update <id> --claim --json
-bd update bd-42 --priority 1 --json
-```
-
-**Complete work:**
-
-```bash
-bd close bd-42 --reason "Completed" --json
-```
-
-### Issue Types
-
-- `bug` - Something broken
-- `feature` - New functionality
-- `task` - Work item (tests, docs, refactoring)
-- `epic` - Large feature with subtasks
-- `chore` - Maintenance (dependencies, tooling)
-
-### Priorities
-
-- `0` - Critical (security, data loss, broken builds)
-- `1` - High (major features, important bugs)
-- `2` - Medium (default, nice-to-have)
-- `3` - Low (polish, optimization)
-- `4` - Backlog (future ideas)
-
-### Workflow for AI Agents
-
-1. **Check ready work**: `bd ready` shows unblocked issues
-2. **Claim your task atomically**: `bd update <id> --claim`
-3. **Work on it**: Implement, test, document
-4. **Discover new work?** Create linked issue:
-   - `bd create "Found bug" --description="Details about what was found" -p 1 --deps discovered-from:<parent-id>`
-5. **Complete**: `bd close <id> --reason "Done"`
-
-### Auto-Sync
-
-bd automatically syncs with git:
-
-- Exports to `.beads/issues.jsonl` after changes (5s debounce)
-- Imports from JSONL when newer (e.g., after `git pull`)
-- No manual export/import needed!
-
-### Important Rules
-
-- ✅ Use bd for ALL task tracking
-- ✅ Always use `--json` flag for programmatic use
-- ✅ Link discovered work with `discovered-from` dependencies
-- ✅ Check `bd ready` before asking "what should I work on?"
-- ❌ Do NOT create markdown TODO lists
-- ❌ Do NOT use external issue trackers
-- ❌ Do NOT duplicate tracking systems
-
-For more details, see README.md and docs/QUICKSTART.md.
-
-## Landing the Plane (Session Completion)
-
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   bd dolt push
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-
-<!-- END BEADS INTEGRATION -->
+1. **Check that the change belongs here.** Does it change something this site renders,
+   or is it accordproject.org, or another repo's README? Is the page about a deprecated
+   project that should be removed instead?
+2. **Build it, or read the build output from CI,** and look for new broken-link
+   warnings.
+3. **For layout changes, ask for screenshots** at phone and desktop widths if the PR has
+   none.
+4. **Check the scope:** no unrelated lockfile, formatting or swizzled-component changes.
+5. Check the usual items: the commit format, DCO sign-off, and a linked issue.
