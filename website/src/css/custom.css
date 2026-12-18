@@ -46,6 +46,12 @@
   justify-content: center;
   gap: 10px;
 }
+@media(max-width:360px){
+  .pluginWrapper.buttonWrapper {
+  display: block;
+  margin: 8px 0 ;
+}
+}
 
 .homeContainer .button,
 .heroCover .button {
