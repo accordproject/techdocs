@@ -73,7 +73,7 @@ class MyLogic extends TemplateLogic<ITemplateModel> {
     data: ITemplateModel,
     request: IMyRequest,
     state: IMyState
-  ): Promise<{ result: IMyResponse; state?: IMyState; emit?: object[] }> {
+  ): Promise<{ result: IMyResponse; state?: IMyState; events?: object[] }> {
     return {
       result: { /* response */ }
     };
@@ -92,6 +92,8 @@ The `// @ts-ignore` suppresses the TypeScript error on `TemplateLogic` because t
 ### Accessing contract and request data
 
 Contract parameters come through `data`; the incoming event comes through `request`. Field names match the Concerto model properties.
+
+`DateTime` values arrive as ISO 8601 strings, so convert them with `new Date(...)` before you compare them or calculate with them. Every `$class` you return needs the full type name, including the namespace version.
 
 **Model (`model.cto`):**
 ```cto
@@ -122,12 +124,12 @@ async trigger(
   state: IContractState
 ): Promise<{ result: ILateDeliveryResponse }> {
 
-  const daysLate = daysBetween(request.agreedDelivery, new Date());
+  const daysLate = daysBetween(new Date(request.agreedDelivery), new Date());
   const penalty  = (data.penaltyPercentage / 100) * request.goodsValue * daysLate;
 
   return {
     result: {
-      $class:             'org.example.LateDeliveryResponse',
+      $class:             'org.example.mytemplate@0.1.0.LateDeliveryResponse',
       $timestamp:         new Date(),
       penalty:            Math.min(penalty, request.goodsValue * 0.5),
       buyerMayTerminate:  daysLate > data.termination.amount
@@ -140,7 +142,7 @@ async trigger(
 
 ### Emitting obligations
 
-Obligations (also called events) are returned in the `emit` array. Each entry is a plain object whose `$class` matches an `event` type in your Concerto model.
+Obligations (also called events) are returned in the `events` array. Each entry is a plain object whose `$class` matches an `event` type in your Concerto model.
 
 **Model:**
 ```cto
@@ -156,13 +158,13 @@ async trigger(
   data: IInstallmentContract,
   request: IPaymentRequest,
   state: IInstallmentState
-): Promise<{ result: IPaymentResponse; emit?: object[] }> {
+): Promise<{ result: IPaymentResponse; events?: object[] }> {
 
-  const emit: object[] = [];
+  const events: object[] = [];
 
   if (request.amount < data.minPayment) {
-    emit.push({
-      $class:       'org.example.PaymentObligation',
+    events.push({
+      $class:       'org.example.mytemplate@0.1.0.PaymentObligation',
       amount:       data.minPayment - request.amount,
       description:  `Minimum payment not met — ${data.minPayment - request.amount} still due.`
     });
@@ -170,16 +172,16 @@ async trigger(
 
   return {
     result: {
-      $class:     'org.example.PaymentResponse',
+      $class:     'org.example.mytemplate@0.1.0.PaymentResponse',
       $timestamp: new Date(),
-      message:    emit.length > 0 ? 'Partial payment recorded.' : 'Payment accepted.'
+      message:    events.length > 0 ? 'Partial payment recorded.' : 'Payment accepted.'
     },
-    emit
+    events
   };
 }
 ```
 
-Returning an empty array `emit: []` is equivalent to omitting the field.
+Returning an empty array `events: []` is equivalent to omitting the field.
 
 ---
 
@@ -201,14 +203,14 @@ async trigger(
   data: IInstallmentContract,
   request: IPaymentRequest,
   state: IInstallmentState
-): Promise<{ result: IPaymentResponse; state: IInstallmentState; emit?: object[] }> {
+): Promise<{ result: IPaymentResponse; state: IInstallmentState; events?: object[] }> {
 
   const missed     = request.amount < data.minPayment;
   const newBalance = state.balanceRemaining - request.amount;
 
   return {
     result: {
-      $class:     'org.example.PaymentResponse',
+      $class:     'org.example.mytemplate@0.1.0.PaymentResponse',
       $timestamp: new Date(),
       balance:    newBalance,
       message:    newBalance <= 0 ? 'Contract fulfilled.' : `Balance remaining: ${newBalance}`
@@ -218,8 +220,8 @@ async trigger(
       balanceRemaining: newBalance,
       missedPayments:   state.missedPayments + (missed ? 1 : 0)
     },
-    emit: missed ? [{
-      $class:      'org.example.PaymentObligation',
+    events: missed ? [{
+      $class:      'org.example.mytemplate@0.1.0.PaymentObligation',
       amount:      data.minPayment - request.amount,
       description: 'Minimum payment not met.'
     }] : []
@@ -239,7 +241,7 @@ If `state` is omitted from the return value, the runtime preserves the incoming 
 async init(data: IInstallmentContract): Promise<{ state: IInstallmentState }> {
   return {
     state: {
-      $class:            'org.example.InstallmentState',
+      $class:            'org.example.mytemplate@0.1.0.InstallmentState',
       $identifier:       crypto.randomUUID(),
       balanceRemaining:  data.totalDue,
       missedPayments:    0
@@ -255,7 +257,7 @@ async init(data: IInstallmentContract): Promise<{ state: IInstallmentState }> {
 Throw a plain `Error` to abort execution and return an error response to the caller. The runtime catches it and surfaces the message.
 
 ```typescript
-if (request.agreedDelivery > new Date()) {
+if (new Date(request.agreedDelivery) > new Date()) {
   throw new Error('Agreed delivery date is in the future — contract cannot be triggered yet.');
 }
 ```
