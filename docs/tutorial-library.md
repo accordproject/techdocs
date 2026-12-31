@@ -9,15 +9,12 @@ This tutorial explains how to get access, and contribute, to all of the public t
 
 ### Prerequisites
 
-Accord Project uses [GitHub](https://github.com/) to maintain its open source template library. For this tutorial, you must first obtain and configure the following dependency:
+Accord Project uses [GitHub](https://github.com/) to maintain its open source template library. For this tutorial, you must first install the following:
 
 * [Git](https://git-scm.com): a distributed version-control system for
   tracking changes in source code during software development.
-* [Lerna](https://lerna.js.org/): A tool for managing JavaScript projects with multiple packages. You can install lerna by running the following command in your terminal:
-
-```bash
-npm install -g lerna
-```
+* [Node.js](https://nodejs.org) version 22 or later, which includes `npm`.
+* The [Cicero command line](started-installation).
 
 ### Clone the template library
 
@@ -33,10 +30,10 @@ Alternatively, you can download the library directly by visiting the [GitHub Rep
 
 ### Install the Library
 
-Once cloned, you can set up the library for development by running the following commands inside your template library directory:
+Once cloned, install the dependencies of all the templates by running the following command inside your template library directory:
 
 ```bash
-lerna bootstrap
+npm install
 ```
 
 ### Running all the template tests
@@ -44,7 +41,7 @@ lerna bootstrap
 To check that the installation was successful, you can run all the tests for all the Accord Project templates by running:
 
 ```bash
-lerna run test
+npm test
 ```
 
 ## Structure of the Repository
@@ -82,81 +79,59 @@ $ bash-3.2$ ls -laR
   ./sample.md
 
 ./logic:
-   logic.ts
+  ./logic.ts
+  ./logic.test.ts
+  ./generated
 
 ./model:
-   model.cto
-
-./test:
-  logic.test.ts
+  ./model.cto
 
 ./request.json
-./state.json
+./sample.json
 ```
 
 ## Use a Template
 
-To use a template, simply run the same Cicero commands we have seen in the previous tutorials. For instance, to extract the deal data from the `./text/sample.md` text sample for the `acceptance-of-delivery` template, run:
+The `sample.json` file contains sample data for the template. To create the contract text from that data for the `helloworld` template, run:
 
 ```bash
-cicero parse --template ./src/acceptance-of-delivery
-```
-You should see a response as follows:
-```json
-{
-  "$class": "org.accordproject.acceptanceofdelivery.AcceptanceOfDeliveryClause",
-  "shipper": "resource:org.accordproject.organization.Organization#Party%20A",
-  "receiver": "resource:org.accordproject.organization.Organization#Party%20B",
-  "deliverable": "Widgets",
-  "businessDays": 10,
-  "attachment": "Attachment X",
-  "clauseId": "f1b1434b-8500-4672-8678-7c5003d8d66b",
-  "$identifier": "f1b1434b-8500-4672-8678-7c5003d8d66b"
-}
+cicero draft --template ./src/helloworld --data ./src/helloworld/sample.json
 ```
 
-Or, to extract the deal data from the `./text/sample.md` then send the default request in `./request.json` for the `latedeliveryandpenalty` template, run:
+You should see a response as follows:
+
+```text
+Name of the person to greet: Fred Blogs.
+Thank you!
+```
+
+To run the logic of a template, use the [template engine](https://github.com/accordproject/template-engine), which is installed with the library. For instance, to send the sample request in `request.json` to the `helloworld` template, create a file called `trigger.mjs` in your template library directory:
+
+```js
+import { Template } from '@accordproject/cicero-core';
+import { TemplateArchiveProcessor } from '@accordproject/template-engine';
+
+const template = await Template.fromDirectory('./src/helloworld');
+const metadata = template.getMetadata();
+
+const processor = new TemplateArchiveProcessor(template);
+const response = await processor.trigger(metadata.getSampleData(), metadata.getRequest());
+console.log(response.result);
+```
+
+Then run it:
+
 ```bash
-cicero trigger --template ./src/latedeliveryandpenalty
+node trigger.mjs
 ```
+
 You should see a response as follows:
 
-```json
+```js
 {
-  "clause": "latedeliveryandpenalty@0.17.0-a4e00f4f161e2d343a239a6854bfce92ecd16d891f8e7bc5a5adaab46d242782",
-  "request": {
-    "$class": "org.accordproject.latedeliveryandpenalty.LateDeliveryAndPenaltyRequest",
-    "forceMajeure": false,
-    "agreedDelivery": "2017-12-17T03:24:00-05:00",
-    "deliveredAt": null,
-    "goodsValue": 200
-  },
-  "response": {
-    "$class": "org.accordproject.latedeliveryandpenalty.LateDeliveryAndPenaltyResponse",
-    "penalty": 110.00000000000001,
-    "buyerMayTerminate": true,
-    "$timestamp": "2021-06-16T12:26:18.031-04:00"
-  },
-  "state": {
-    "$class": "org.accordproject.runtime.State",
-    "$identifier": "54810499-acad-4a3a-9f78-684b0a3bef65"
-  },
-  "emit": [
-    {
-      "$class": "org.accordproject.obligation.PaymentObligation",
-      "amount": {
-        "$class": "org.accordproject.money.MonetaryAmount",
-        "doubleValue": 110.00000000000001,
-        "currencyCode": "USD"
-      },
-      "description": ""resource:org.accordproject.party.Party#Dan" should pay penalty amount to "resource:org.accordproject.party.Party#Steve"",
-      "$identifier": "a9482b16-c0dc-4e09-86bc-60bb59b07523",
-      "contract": "resource:org.accordproject.latedeliveryandpenalty.LateDeliveryAndPenaltyContract#3fecad6b-442c-49d1-99d8-b963616f61d2",
-      "promisor": "resource:org.accordproject.party.Party#Dan",
-      "promisee": "resource:org.accordproject.party.Party#Steve",
-      "$timestamp": "2021-06-16T12:26:18.032-04:00"
-    }
-  ]
+  output: 'Hello Fred Blogs Accord Project',
+  '$timestamp': 2027-01-01T09:00:00.000Z,
+  '$class': 'org.accordproject.helloworld@0.1.0.MyResponse'
 }
 ```
 
@@ -164,5 +139,5 @@ You should see a response as follows:
 
 To contribute a change to the Accord Project library, please [fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) the repository and then create a [pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests).
 
-Note that templates should have unit tests. See any of the `./test` directories in the templates contained in the template library for an examples with unit tests, or consult the [Testing Reference](ref-cicero-testing) Section of this documentation.
+Note that templates should have unit tests. See the `logic/logic.test.ts` file of any template in the library for an example.
 
