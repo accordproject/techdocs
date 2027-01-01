@@ -13,7 +13,7 @@ Accord Project uses [GitHub](https://github.com/) to maintain its open source te
 
 * [Git](https://git-scm.com): a distributed version-control system for
   tracking changes in source code during software development.
-* [Node.js](https://nodejs.org) version 22 or later, which includes `npm`.
+* An [LTS version of Node.js](https://nodejs.org), 22 or later, which includes `npm`.
 * The [Cicero command line](started-installation).
 
 ### Clone the template library
@@ -139,5 +139,5 @@ You should see a response as follows:
 
 To contribute a change to the Accord Project library, please [fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) the repository and then create a [pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests).
 
-Note that templates should have unit tests. See the `logic/logic.test.ts` file of any template in the library for an example.
+Note that templates should have unit tests. See `src/helloworld/logic/logic.test.ts` in the library for an example.
 
