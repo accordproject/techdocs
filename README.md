@@ -50,14 +50,14 @@ Accord Project documentation files are made available under the [Creative Common
 Copyright 2018-2019 Clause, Inc. All trademarks are the property of their respective owners. See [LF Projects Trademark Policy](https://lfprojects.org/policies/trademark-policy/).
 
 [linuxfound]: https://www.linuxfoundation.org
-[charter]: https://github.com/accordproject/techdocs/blob/master/CHARTER.md
+[charter]: https://github.com/accordproject/governance/blob/main/accord-project-technical-charter.md
 [apmain]: https://accordproject.org/ 
 [apblog]: https://medium.com/@accordhq
 [apdoc]: https://docs.accordproject.org/
 [apslack]: https://discord.gg/Zm99SKhhtA
 
-[contributing]: https://github.com/accordproject/techdocs/blob/master/CONTRIBUTING.md
-[developers]: https://github.com/accordproject/techdocs/blob/master/DEVELOPERS.md
+[contributing]: https://github.com/accordproject/techdocs/blob/main/CONTRIBUTING.md
+[developers]: https://github.com/accordproject/techdocs/blob/main/DEVELOPERS.md
 
-[apache]: https://github.com/accordproject/techdocs/blob/master/LICENSE
+[apache]: https://github.com/accordproject/techdocs/blob/main/LICENSE
 [creativecommons]: http://creativecommons.org/licenses/by/4.0/
