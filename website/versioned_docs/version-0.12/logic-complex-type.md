@@ -108,7 +108,7 @@ You do not need to declare that record, and can directly write an instance of th
     }
 ```
 
-> Typing `return { name: "Law for developers", fee: 29.99 }` in the [Ergo REPL](https://ergorepl.netlify.com), should answer `Response. {name: "Law for developers", fee: 29.99} : {fee: Double, name: String}`.
+> Typing `return { name: "Law for developers", fee: 29.99 }` in the [Ergo REPL](https://docs.accordproject.org/docs/ref-ergo-repl/), should answer `Response. {name: "Law for developers", fee: 29.99} : {fee: Double, name: String}`.
 
 You can access the field of a record using the `.` operator:
 ```ergo

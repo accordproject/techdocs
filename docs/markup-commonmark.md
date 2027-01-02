@@ -206,17 +206,17 @@ A table can contain links, code (words or phrases in backticks (`) only) , forma
 ```md
 | Column1     | Column 2    |
 | ----------- | ----------- |
-| text | ![ap_logo](https://docs.accordproject.org/docs/assets/020/template.png "AP triangle")       | 
+| text | ![ap_logo](https://raw.githubusercontent.com/accordproject/techdocs/main/docs/assets/020/template.png "AP triangle")       |
 | \`\`\`code block\`\`\`   | **Bold content**     |
-| [link](http://clause.io) | *Italics* |
+| [link](https://example.com) | *Italics* |
 ```
 will be rendered as 
 
 >| Column1     | Column 2    |
 >| ----------- | ----------- |
->| text | ![ap_logo](https://docs.accordproject.org/docs/assets/020/template.png "AP triangle")       | 
+>| text | ![ap_logo](https://raw.githubusercontent.com/accordproject/techdocs/main/docs/assets/020/template.png "AP triangle")       |
 >| \`\`\`code block\`\`\`   | **Bold content**     |
->| [link](http://clause.io) | *Italics* |
+>| [link](https://example.com) | *Italics* |
 
 ## Horizontal Rule
 
@@ -258,7 +258,7 @@ Will be rendered as:
 
 <!--References:
 Commonmark official page and tutorial: https://commonmark.org/help/
-OpenLaw Beginner's Guide: https://docs.openlaw.io/beginners-guide/
+OpenLaw documentation archive: https://github.com/syntax-syndicate/openlaw-docs
 Markdown cheatsheet: https://gist.github.com/jonschlinkert/5854601
 Headings example: http://www.nyc.gov/html/conflicts/downloads/pdf2/municipal_ethics_laws_ny_state/introduction_to_american_law.pdf
 -->

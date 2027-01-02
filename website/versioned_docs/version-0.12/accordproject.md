@@ -68,7 +68,7 @@ Beyond a core technology for executable legal templates, Accord Project is build
 Several tools are also available to facilitate authoring of Accord Project templates:
 
 - [Template Studio](https://studio.accordproject.org/): a Web-based editor for Accord Project templates
-- [VSCode Plugin](https://marketplace.visualstudio.com/items?itemName=accordproject.accordproject-vscode-plugin): an Accord Project extension to the popular [Visual Studio Code](https://visualstudio.microsoft.com/)
+- [VSCode Plugin](https://marketplace.visualstudio.com/items?itemName=accordproject.concerto-vscode-extension): an Accord Project extension to the popular [Visual Studio Code](https://visualstudio.microsoft.com/)
 
 ## Open Source Community
 

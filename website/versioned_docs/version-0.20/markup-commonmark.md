@@ -206,7 +206,7 @@ Will be rendered as:
 
 <!--References:
 Commonmark official page and tutorial: https://commonmark.org/help/
-OpenLaw Beginner's Guide: https://docs.openlaw.io/beginners-guide/
+OpenLaw documentation archive: https://github.com/syntax-syndicate/openlaw-docs
 Markdown cheatsheet: https://gist.github.com/jonschlinkert/5854601
 Headings example: http://www.nyc.gov/html/conflicts/downloads/pdf2/municipal_ethics_laws_ny_state/introduction_to_american_law.pdf
 -->

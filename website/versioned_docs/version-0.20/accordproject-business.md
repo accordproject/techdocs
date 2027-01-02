@@ -20,7 +20,7 @@ If this interests you, please visit our [Lifecycle and Industry Working Groups](
 
 As an individual, contributing to the Accord Project would be a great opportunity to learn about smart legal contracts. Through the Accord Project, you can understand the foundations of open source technologies and learn how to develop smart agreements.
 
-If your organization wants to become a member of the Accord Project, please [join our community](https://www.accordproject.org/membership).
+If your organization wants to get involved with the Accord Project, please [join our community](https://discord.com/invite/Zm99SKhhtA).
 
 
 ## How to navigate this documentation?

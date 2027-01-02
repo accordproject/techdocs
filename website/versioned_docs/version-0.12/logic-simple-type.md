@@ -32,7 +32,7 @@ The Ergo compiler understand types and can detect type errors when you write exp
 
 If you write `1.0 + 2.0 * "some text"` the Ergo compiler will detect that `"some text"` is of type `String`, which is not of the right type for the operator `*` and return an error.
 
-> Typing `return 1.0 + 2.0 * "some text"` in the [Ergo REPL](https://ergorepl.netlify.com), should answer a type error:
+> Typing `return 1.0 + 2.0 * "some text"` in the [Ergo REPL](https://docs.accordproject.org/docs/ref-ergo-repl/), should answer a type error:
 > ```text
 > Type error (at line 1 col 13). Operator * expected operands of
 > type Double and Double but received operands of type Double and String.
@@ -63,7 +63,7 @@ Again, the Ergo compiler will return a type error if the annotation is not consi
     sqrt(x)
 ```
 
-> Typing `return let x : Double = "pi!"; sqrt(x)` in the [Ergo REPL](https://ergorepl.netlify.com), should answer a type error:
+> Typing `return let x : Double = "pi!"; sqrt(x)` in the [Ergo REPL](https://docs.accordproject.org/docs/ref-ergo-repl/), should answer a type error:
 > ```text
 > Type error (at line 1 col 7). The let type annotation Double for
 > the name x does not match the actual type String.

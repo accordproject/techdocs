@@ -57,7 +57,7 @@ Options:
 
 ### Example
 
-For example, using the `trigger` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/master/examples/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
+For example, using the `trigger` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/main/tests/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
 
 ```md
 ergo trigger --template ./examples/volumediscount --data ./examples/volumediscount/data.json --request ./examples/volumediscount/request.json --state ./examples/volumediscount/state.json
@@ -113,7 +113,7 @@ Options:
 
 ### Example
 
-For example, using the `invoke` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/master/examples/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
+For example, using the `invoke` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/main/tests/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
 
 ```md
 ergo invoke --template ./examples/volumediscount --clauseName volumediscount --data ./examples/volumediscount/data.json --params ./examples/volumediscount/params.json --state ./examples/volumediscount/state.json
@@ -166,7 +166,7 @@ Options:
 
 ### Example
 
-For example, using the `initialize` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/master/examples/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
+For example, using the `initialize` command for the [Volume Discount example](https://github.com/accordproject/ergo/tree/main/tests/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
 
 ```md
 ergo initialize --template ./examples/volumediscount --data ./examples/volumediscount/data.json
@@ -209,7 +209,7 @@ Options:
 ```
 
 ### Example
-For example, using the `compile` command on the [Volume Discount example](https://github.com/accordproject/ergo/tree/master/examples/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
+For example, using the `compile` command on the [Volume Discount example](https://github.com/accordproject/ergo/tree/main/tests/volumediscount) in the [Ergo Directory](https://github.com/accordproject/ergo):
 
 ```md
 ergo compile ./examples/volumediscount/model/model.cto ./examples/volumediscount/logic/logic.ergo

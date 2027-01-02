@@ -46,7 +46,7 @@ Both the markdown for the grammar and sample text have been updated and consolid
 2. Markdown container blocks are no longer supported inside inline blocks (`if` `join` and `with` blocks).
 
 :::tip
-We recommend using the new [TemplateMark Dingus](https://templatemark-dingus.netlify.app) to check that your template variables, blocks and formula are properly identified following the new markdown parsing rules.
+Use the [Template Playground](https://playground.accordproject.org) to try your template with the updated markdown parsing rules.
 :::
 
 ### Text Samples Changes

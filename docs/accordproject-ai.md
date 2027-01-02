@@ -103,7 +103,7 @@ Concerto models convert to a wide variety of platform-specific formats, so agent
 | **Go** | High-performance services |
 | **C#** | .NET integrations |
 
-Concerto also enables **Schema Inference**: LLMs can create data models from sample contracts or natural language descriptions. See the experimental [Finchbot](https://finchbot.net/) service and Dan Selman's [blog on text-oriented programming](https://blog.selman.org/2023/08/07/text-oriented-programming/) for examples.
+Concerto also enables **Schema Inference**: LLMs can create data models from sample contracts or natural language descriptions. See the [Concerto documentation](https://concerto.accordproject.org/docs/intro) and Dan Selman's [blog on text-oriented programming](https://blog.selman.org/2023/08/07/text-oriented-programming/) for more information.
 
 See [Concerto documentation](https://concerto.accordproject.org/docs/intro) for full details.
 
