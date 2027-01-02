@@ -20,7 +20,7 @@ Each line here is a separate expression. At the end of the line, the notation `/
 
 Every Ergo expression can be _evaluated_, which means it should compute some value. In the case of a literal value, the result of evaluation is itself (e.g., the expression `1` evaluates to the integer `1`).
 
-> You can actually see the result of evaluating expressions by trying them out in the [Ergo REPL](https://ergorepl.netlify.com). You have to prefix them with `return`: for instance, to evaluate the String literal `"John Smith"` type: `return "John Smith"` (followed by clicking the button 'Evaluate') in the REPL. This should answer: `Response. "John Smith" : String`.
+> You can see the result of evaluating expressions in the command-line [Ergo REPL](ref-ergo-repl.md). Prefix an expression with `return`; for instance, entering `return "John Smith"` should answer: `Response. "John Smith" : String`.
 
 ## Operators
 
@@ -46,7 +46,7 @@ You can apply operators to values. Those can be used for arithmetic operations, 
     "Hello" ++ " World!" // String concatenation
 ```
 
-> Again, you can try those in the [Ergo REPL](https://ergorepl.netlify.com). For instance, typing `return true and false` should answer `Response. false : Boolean`, and typing `return 1.0 + 2.0 * 3.0` should answer: `Response. 7.0 : Double`.
+> For instance, entering `return true and false` in the command-line [Ergo REPL](ref-ergo-repl.md) should answer `Response. false : Boolean`, and entering `return 1.0 + 2.0 * 3.0` should answer: `Response. 7.0 : Double`.
 
 ## Conditional expressions
 
@@ -58,7 +58,7 @@ Conditional expressions can be used to perform different computations depending 
     else "positive"  // Expression if condition is false
 ```
 
-> Typing `return if 1.0 < 0.0 then "negative" else "positive"` in the [Ergo REPL](https://ergorepl.netlify.com), should answer `Response. "positive" : String`.
+> Typing `return if 1.0 < 0.0 then "negative" else "positive"` in the command-line [Ergo REPL](ref-ergo-repl.md) should answer `Response. "positive" : String`.
 
 See also the [Conditional Expression Reference](ref-ergo-spec#condition-expressions)
 

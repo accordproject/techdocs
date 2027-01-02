@@ -120,7 +120,7 @@ The following functions are in the `org.accordproject.ergo.stdlib` namespace and
 ## Time
 
 The following functions are in the `org.accordproject.time` namespace and are available by importing that namespace.
-They rely on the [time.cto](https://models.accordproject.org/v2.0/time.html) types from the Accord Project models.
+They rely on the [time.cto](https://models.accordproject.org/time@0.2.0.html) types from the Accord Project models.
 
 ### Functions on DateTime
 

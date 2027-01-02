@@ -56,7 +56,7 @@ Returning a response from a clause can be done by using a `return` statement:
      return                         // Return nothing
 ```
 
-> **TechNote:** the [Ergo REPL](https://ergorepl.netlify.com) takes statements as input which is why we had to add `return` to expressions in previous examples.
+> **TechNote:** the command-line [Ergo REPL](ref-ergo-repl.md) takes statements as input, which is why we had to add `return` to expressions in previous examples.
 
 ## Returning a failure
 

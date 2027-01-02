@@ -260,7 +260,7 @@ Click the button below to provision the server and a managed Postgres instance i
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/apap-sample?referralCode=Gx6QTA&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-Once deployed, your server is available at the Railway-assigned URL (e.g. `https://my-apap.up.railway.app`). No database setup required — Postgres is provisioned and linked automatically.
+Once deployed, Railway assigns a public URL to your server. No database setup is required — Postgres is provisioned and linked automatically.
 
 :::note
 This deployment is a sample implementation and is not hardened for production use.
@@ -269,7 +269,7 @@ This deployment is a sample implementation and is not hardened for production us
 To verify the deployment:
 
 ```bash
-curl https://my-apap.up.railway.app/capabilities
+curl https://<your-railway-domain>/capabilities
 ```
 
 ---

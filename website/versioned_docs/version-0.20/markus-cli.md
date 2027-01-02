@@ -51,7 +51,7 @@ Options:
 
 ### Example
 
-For example, using the `parse` command on the `README.md` file from the [Hello World](https://github.com/accordproject/cicero-template-library/tree/js-release-0.20/src/helloworld) template:
+For example, using the `parse` command on the `README.md` file from the [Hello World](https://github.com/accordproject/cicero-template-library/tree/main/src/helloworld) template:
 
 ```
 markus parse --sample README.md
@@ -96,7 +96,7 @@ info:
 
 ```
 
-Try the command yourself with this [sample.md](https://github.com/accordproject/markdown-transform/blob/master/packages/markdown-cli/test/data/sample.md) file.
+Try the command yourself with this [sample.md](https://github.com/accordproject/markdown-transform/blob/main/packages/markdown-cli/test/data/acceptance/sample.md) file.
 
 ## markus draft
 
@@ -122,7 +122,7 @@ Options:
 
 ### Example
 
-For example, using the `draft` command for the [sample acceptance.json](https://github.com/accordproject/markdown-transform/blob/master/packages/markdown-cli/test/data/acceptance.json) file:
+For example, using the `draft` command for the [sample acceptance.json](https://github.com/accordproject/markdown-transform/blob/main/packages/markdown-html/test/data/ciceromark/acceptance.json) file:
 
 ```md
 markus draft --data acceptance.json
@@ -145,13 +145,13 @@ Acceptance Criteria. The "Acceptance Criteria" are the specifications the <varia
 
 ```
 
-If you have tried to parse the [sample.md](https://github.com/accordproject/markdown-transform/blob/master/packages/markdown-cli/test/data/sample.md) file, you would see some similarities between `sample.md` and this code block :)
+If you have tried to parse the [sample.md](https://github.com/accordproject/markdown-transform/blob/main/packages/markdown-cli/test/data/acceptance/sample.md) file, you would see some similarities between `sample.md` and this code block :)
 
 ### `--cicero` flag
 
 However, `markus draft --data` may not work if the `.json` file contains `CiceroMark` nodes like Clause or Variables.
 
-For example, trying to use the `draft` command for the [acceptance-cicero.md](https://github.com/accordproject/markdown-transform/blob/master/packages/markdown-cli/test/data/acceptance-cicero.json) using:
+For example, using the `draft` command for the CiceroMark [acceptance.json](https://github.com/accordproject/markdown-transform/blob/main/packages/markdown-html/test/data/ciceromark/acceptance.json) file:
 
 ```md
 markus draft --data acceptance-cicero.json
@@ -191,7 +191,7 @@ Options:
 
 ### Example
 
-For example, using the `normalize` command on the `README.md` file from the [Hello World](https://github.com/accordproject/cicero-template-library/tree/js-release-0.20/src/helloworld) template:
+For example, using the `normalize` command on the `README.md` file from the [Hello World](https://github.com/accordproject/cicero-template-library/tree/main/src/helloworld) template:
 
 ```md
 markus normalize --sample README.md

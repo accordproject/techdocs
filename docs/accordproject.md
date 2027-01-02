@@ -37,7 +37,7 @@ If you are building agentic commerce experiences — payment orchestration, chec
 
 ### For developers
 
-Accord Project is open source and welcomes contributions from anyone. The stack includes a [Visual Studio Code extension](https://marketplace.visualstudio.com/items?itemName=accordproject.cicero-vscode-extension), the [APAP agreement server](https://github.com/accordproject/apap), and a command line interface for working with contracts. You can integrate contracts into existing applications, build new ones, or author contract logic in TypeScript.
+Accord Project is open source and welcomes contributions from anyone. The stack includes a [Visual Studio Code extension](https://marketplace.visualstudio.com/items?itemName=accordproject.concerto-vscode-extension), the [APAP agreement server](https://github.com/accordproject/apap), and a command line interface for working with contracts. You can integrate contracts into existing applications, build new ones, or author contract logic in TypeScript.
 
 If you are building AI agents or LLM-powered applications, Accord Project templates provide a structured, validated, and legally meaningful data layer. Templates can be invoked via the [APAP REST API](ref-apap.md) — including a **Model Context Protocol (MCP) endpoint** — so your agent can author, validate, and execute contracts as tool calls. The [Concerto](https://concerto.accordproject.org/docs/intro) schema language provides a type-safe wire format that significantly reduces hallucination risk in agent-generated contract data. See the [AI & Agent Workflows](accordproject-ai.md) guide for details.
 
@@ -55,7 +55,7 @@ Contracting is undergoing a digital transformation driven by the need to deliver
 
 If you are new to Accord Project, start with [Smart Legal Contracts](accordproject-slc.md) and [Templates](accordproject-template.md), then [try it in your browser](started-playground.md). For AI and agent integration, see the [AI & Agent Workflows](accordproject-ai.md) guide; for how Accord Project positions in the agentic commerce stack, see [Agentic Commerce](accordproject-agentic-commerce.md).
 
-To start using Accord Project templates, follow the [Install Cicero](https://docs.accordproject.org/docs/next/started-installation.html) instructions in the _Getting Started_ section.
+To start using Accord Project templates, follow the [Install Cicero](started-installation.md) instructions in the _Getting Started_ section.
 
 In-depth guides for the components of a template are in the _Template Guides_ section:
 - Learn how to write contract or template text in the [Markdown Text](markup-preliminaries.md) guide

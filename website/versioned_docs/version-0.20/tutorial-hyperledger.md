@@ -13,7 +13,7 @@ This sample shows how you can deploy and execute Smart Legal Contracts on-chain 
 
 Using this guide you can deploy a [Smart Legal Contract Template](https://templates.accordproject.org/) from the [Open Source Accord Project](https://www.accordproject.org/) to your HLF v1.3 blockchain. You can then submit transactions to the Smart Legal Contract, with the contract state persisted to the blockchain, and return values and emitted events propagated back to the client.
 
-Before starting this tutorial, you are encouraged to review an [Introduction to the Accord Project](https://docs.google.com/presentation/d/1lYT-XlY-4UDtYR7Oc0X62nvT7AzOqYZ4QA8YVZasgy8/edit).
+Before starting this tutorial, review the [Introduction to the Accord Project](https://docs.accordproject.org/docs/accordproject/).
 
 These instructions have been tested with:
 - MacOS 10.14 / Ubuntu 18.04
@@ -230,10 +230,10 @@ We gave you lots of help in the first few steps, but to learn properly, we alway
 1. Currently, `the supplyagreement-perishable-goods` template doesn't store any data on the chain. Modify the template to store sensor readings. The readings should be looked up from the state object in your logic rather than from your request when the shipment is accepted.
 :::note
 Take a look at some of the other stateful Cicero Templates to see what changes you will need to make. `installment-sale` and `helloworldstate` are good examples.
-If you get really stuck, a solution is available for you to [download](https://drive.google.com/file/d/1cak_P_x01w8dz43aZX8N16G5DUNp6VbG/view?usp=sharing).
+For another example of a stateful template, explore the [Hello World State template](https://github.com/accordproject/cicero-template-library/tree/main/src/helloworldstate).
 :::
 2. Explore the source code of the Cicero chaincode shim that transforms your requests and deployments into Fabric transactions using the Fabric Node SDK. https://github.com/clauseHQ/fabric-samples/tree/master/chaincode/cicero 
-3. Create your own template from scratch using [Template Studio](https://studio.accordproject.org/), or download the [VSCode plugin](https://marketplace.visualstudio.com/items?itemName=accordproject.accordproject-vscode-plugin).
+3. Create your own template from scratch using [Template Studio](https://studio.accordproject.org/), or install the [Accord Project VS Code extension](https://marketplace.visualstudio.com/items?itemName=accordproject.concerto-vscode-extension).
 ![Change Test Contract](assets/advanced/hlf4.png)
 > A separate tutorial for creating a template using the Cicero CLI tool can be found in [Creating a New Template](basic-create).
 

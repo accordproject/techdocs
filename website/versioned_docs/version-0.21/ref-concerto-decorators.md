@@ -12,7 +12,7 @@ The `@Pdf` decorator is used to control how a variable is rendered by the `markd
 
 ### Attributes
 
-**style** : specifies the style name used to render the variable. Default styles are [defined in the code](https://github.com/accordproject/markdown-transform/blob/master/packages/markdown-pdf/src/PdfTransformer.js#L278) and may be overridden or supplemented via the `options.styles` parameter.
+**style** : specifies the style name used to render the variable. Default styles are defined in the [markdown-transform repository](https://github.com/accordproject/markdown-transform) and may be overridden or supplemented via the `options.styles` parameter.
 
 ### Example
 
@@ -77,7 +77,7 @@ The `@DocuSignTab` decorator is used to specify how a variable is mapped to a Do
 
 ### Attributes
 
-**type** : the type of the DocuSign tab. See the documentation for DocuSign [EnvelopeRecipientTabs](https://developers.docusign.com/docs/esign-rest-api/reference/Envelopes/EnvelopeRecipientTabs/#tab-types) for the list of supported tab types.
+**type** : the type of the DocuSign tab. See the documentation for DocuSign [EnvelopeRecipientTabs](https://developers.docusign.com/docs/esign-rest-api/reference/envelopes/enveloperecipienttabs/) for the list of supported tab types.
 
 **optional** : whether the tab is optional or required
 
